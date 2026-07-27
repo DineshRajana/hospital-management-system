@@ -3,6 +3,7 @@ package com.hms.doctorservice.service;
 import com.hms.doctorservice.dto.DoctorRequestDTO;
 import com.hms.doctorservice.dto.DoctorResponseDTO;
 import com.hms.doctorservice.entity.Doctor;
+import com.hms.doctorservice.exception.DoctorNotFoundException;
 import com.hms.doctorservice.mapper.DoctorMapper;
 import com.hms.doctorservice.repository.DoctorRepository;
 import org.springframework.stereotype.Service;
@@ -20,19 +21,19 @@ public class DoctorServiceImpl implements DoctorService {
     }
 
     @Override
-    public DoctorResponseDTO createDoctor(DoctorRequestDTO requestDTO) {
+    public DoctorResponseDTO createDoctor(DoctorRequestDTO doctorRequestDTO) {
 
-        doctorRepository.findByEmail(requestDTO.getEmail())
+        doctorRepository.findByEmail(doctorRequestDTO.getEmail())
                 .ifPresent(d -> {
                     throw new RuntimeException("Doctor with email already exists");
                 });
 
-        doctorRepository.findByMobile(requestDTO.getMobile())
+        doctorRepository.findByMobile(doctorRequestDTO.getMobile())
                 .ifPresent(d -> {
                     throw new RuntimeException("Doctor with mobile already exists");
                 });
 
-        Doctor doctor = DoctorMapper.toEntity(requestDTO);
+        Doctor doctor = DoctorMapper.toEntity(doctorRequestDTO);
 
         Doctor savedDoctor = doctorRepository.save(doctor);
 
@@ -53,28 +54,28 @@ public class DoctorServiceImpl implements DoctorService {
 
         Doctor doctor = doctorRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Doctor not found with id : " + id));
+                        new DoctorNotFoundException("Doctor not found with id " + id));
 
         return DoctorMapper.toResponse(doctor);
     }
 
     @Override
-    public DoctorResponseDTO updateDoctor(Long id, DoctorRequestDTO requestDTO) {
+    public DoctorResponseDTO updateDoctor(Long id, DoctorRequestDTO doctorRequestDTO) {
 
         Doctor doctor = doctorRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Doctor not found with id : " + id));
+                        new DoctorNotFoundException("Doctor not found with id " + id));
 
-        doctor.setFirstName(requestDTO.getFirstName());
-        doctor.setLastName(requestDTO.getLastName());
-        doctor.setEmail(requestDTO.getEmail());
-        doctor.setMobile(requestDTO.getMobile());
-        doctor.setGender(requestDTO.getGender());
-        doctor.setSpecialization(requestDTO.getSpecialization());
-        doctor.setQualification(requestDTO.getQualification());
-        doctor.setExperience(requestDTO.getExperience());
-        doctor.setDepartment(requestDTO.getDepartment());
-        doctor.setConsultationFee(requestDTO.getConsultationFee());
+        doctor.setFirstName(doctorRequestDTO.getFirstName());
+        doctor.setLastName(doctorRequestDTO.getLastName());
+        doctor.setEmail(doctorRequestDTO.getEmail());
+        doctor.setMobile(doctorRequestDTO.getMobile());
+        doctor.setGender(doctorRequestDTO.getGender());
+        doctor.setSpecialization(doctorRequestDTO.getSpecialization());
+        doctor.setQualification(doctorRequestDTO.getQualification());
+        doctor.setExperience(doctorRequestDTO.getExperience());
+        doctor.setDepartment(doctorRequestDTO.getDepartment());
+        doctor.setConsultationFee(doctorRequestDTO.getConsultationFee());
 
         Doctor updatedDoctor = doctorRepository.save(doctor);
 
@@ -86,7 +87,7 @@ public class DoctorServiceImpl implements DoctorService {
 
         Doctor doctor = doctorRepository.findById(id)
                 .orElseThrow(() ->
-                        new RuntimeException("Doctor not found with id : " + id));
+                        new DoctorNotFoundException("Doctor not found with id " + id));
 
         doctorRepository.delete(doctor);
     }

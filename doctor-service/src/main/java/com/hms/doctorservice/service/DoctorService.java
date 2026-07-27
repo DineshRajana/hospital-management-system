@@ -7,13 +7,13 @@ import java.util.List;
 
 public interface DoctorService {
 
-    DoctorResponseDTO createDoctor(DoctorRequestDTO requestDTO);
+    DoctorResponseDTO createDoctor(DoctorRequestDTO doctorRequestDTO);
 
     List<DoctorResponseDTO> getAllDoctors();
 
     DoctorResponseDTO getDoctorById(Long id);
 
-    DoctorResponseDTO updateDoctor(Long id, DoctorRequestDTO requestDTO);
+    DoctorResponseDTO updateDoctor(Long id, DoctorRequestDTO doctorRequestDTO);
 
     void deleteDoctor(Long id);
 
