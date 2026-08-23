@@ -54,4 +54,36 @@ public class PatientService {
 
         return PatientMapper.toResponse(patient);
     }
+
+    public PatientResponseDTO updatePatient(
+            Long id,
+            PatientRequestDTO dto) {
+
+        Patient patient = patientRepository.findById(id)
+                .orElseThrow(() ->
+                        new PatientNotFoundException(
+                                "Patient not found with id : " + id));
+
+        patient.setFirstName(dto.getFirstName());
+        patient.setLastName(dto.getLastName());
+        patient.setAge(dto.getAge());
+        patient.setGender(dto.getGender());
+        patient.setMobile(dto.getMobile());
+        patient.setBloodGroup(dto.getBloodGroup());
+        patient.setAddress(dto.getAddress());
+
+        Patient updatedPatient = patientRepository.save(patient);
+
+        return PatientMapper.toResponse(updatedPatient);
+    }
+
+    public void deletePatient(Long id) {
+
+        Patient patient = patientRepository.findById(id)
+                .orElseThrow(() ->
+                        new PatientNotFoundException(
+                                "Patient not found with id : " + id));
+
+        patientRepository.delete(patient);
+    }
 }

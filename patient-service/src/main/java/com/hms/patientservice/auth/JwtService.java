@@ -17,6 +17,10 @@ public class JwtService {
 
     public JwtService(@Value("${jwt.secret}") String jwtSecret) {
 
+        if (jwtSecret == null || jwtSecret.isBlank()) {
+            throw new IllegalStateException("JWT_SECRET is not configured");
+        }
+
         this.secretKey = Keys.hmacShaKeyFor(
                 jwtSecret.getBytes(StandardCharsets.UTF_8)
         );
@@ -31,6 +35,13 @@ public class JwtService {
             extractUsername(token);
             return true;
         } catch (Exception ex) {
+            System.out.println(
+                    "JWT validation failed: "
+                            + ex.getClass().getSimpleName()
+                            + " - "
+                            + ex.getMessage()
+            );
+
             return false;
         }
     }
