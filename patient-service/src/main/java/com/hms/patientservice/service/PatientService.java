@@ -14,14 +14,23 @@ import java.util.List;
 public class PatientService {
 
     private final PatientRepository patientRepository;
+    private final MrdNumberService mrdNumberService;
 
-    public PatientService(PatientRepository patientRepository) {
+    public PatientService(
+            PatientRepository patientRepository,
+            MrdNumberService mrdNumberService) {
+
         this.patientRepository = patientRepository;
+        this.mrdNumberService = mrdNumberService;
     }
 
     public PatientResponseDTO savePatient(PatientRequestDTO dto) {
 
         Patient patient = PatientMapper.toEntity(dto);
+
+        patient.setMrdNumber(
+                mrdNumberService.generateMrdNumber()
+        );
 
         Patient savedPatient = patientRepository.save(patient);
 
@@ -40,7 +49,8 @@ public class PatientService {
 
         Patient patient = patientRepository.findById(id)
                 .orElseThrow(() ->
-                        new PatientNotFoundException("Patient not found with id : " + id));
+                        new PatientNotFoundException(
+                                "Patient not found with id : " + id));
 
         return PatientMapper.toResponse(patient);
     }

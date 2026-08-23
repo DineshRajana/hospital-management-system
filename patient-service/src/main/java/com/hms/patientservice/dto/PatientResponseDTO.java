@@ -3,6 +3,7 @@ package com.hms.patientservice.dto;
 public class PatientResponseDTO {
 
     private Long id;
+    private String mrdNumber;
     private String firstName;
     private String lastName;
     private Integer age;
@@ -20,6 +21,14 @@ public class PatientResponseDTO {
 
     public void setId(Long id) {
         this.id = id;
+    }
+
+    public String getMrdNumber() {
+        return mrdNumber;
+    }
+
+    public void setMrdNumber(String mrdNumber) {
+        this.mrdNumber = mrdNumber;
     }
 
     public String getFirstName() {

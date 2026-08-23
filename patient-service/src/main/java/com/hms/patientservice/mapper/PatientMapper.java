@@ -6,6 +6,10 @@ import com.hms.patientservice.entity.Patient;
 
 public class PatientMapper {
 
+    private PatientMapper() {
+        // Utility class
+    }
+
     public static Patient toEntity(PatientRequestDTO dto) {
 
         Patient patient = new Patient();
@@ -26,6 +30,7 @@ public class PatientMapper {
         PatientResponseDTO dto = new PatientResponseDTO();
 
         dto.setId(patient.getId());
+        dto.setMrdNumber(patient.getMrdNumber());
         dto.setFirstName(patient.getFirstName());
         dto.setLastName(patient.getLastName());
         dto.setAge(patient.getAge());

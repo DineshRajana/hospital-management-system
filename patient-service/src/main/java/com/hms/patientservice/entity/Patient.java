@@ -17,6 +17,9 @@ public class Patient {
     @GeneratedValue(strategy = GenerationType.IDENTITY)
     private Long id;
 
+    @Column(name = "mrd_number", nullable = false, unique = true, updatable = false)
+    private String mrdNumber;
+
     @NotBlank(message = "First name is required")
     @Column(nullable = false)
     private String firstName;
@@ -36,7 +39,10 @@ public class Patient {
     private String gender;
 
     @NotBlank(message = "Mobile number is required")
-    @Pattern(regexp = "^[0-9]{10}$", message = "Mobile number must contain exactly 10 digits")
+    @Pattern(
+            regexp = "^[0-9]{10}$",
+            message = "Mobile number must contain exactly 10 digits"
+    )
     @Column(nullable = false, unique = true)
     private String mobile;
 
