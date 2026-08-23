@@ -33,7 +33,27 @@ public class PatientController {
     }
 
     @GetMapping("/{id}")
-    public PatientResponseDTO getPatientById(@PathVariable Long id) {
+    public PatientResponseDTO getPatientById(
+            @PathVariable Long id) {
+
         return patientService.getPatientById(id);
+    }
+
+    @PutMapping("/{id}")
+    public PatientResponseDTO updatePatient(
+            @PathVariable Long id,
+            @Valid @RequestBody PatientRequestDTO patientRequestDTO) {
+
+        return patientService.updatePatient(
+                id,
+                patientRequestDTO
+        );
+    }
+
+    @DeleteMapping("/{id}")
+    public void deletePatient(
+            @PathVariable Long id) {
+
+        patientService.deletePatient(id);
     }
 }

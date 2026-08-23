@@ -15,23 +15,31 @@ public class SecurityConfig {
 
     private final JwtAuthenticationFilter jwtAuthenticationFilter;
 
-    public SecurityConfig(JwtAuthenticationFilter jwtAuthenticationFilter) {
+    public SecurityConfig(
+            JwtAuthenticationFilter jwtAuthenticationFilter) {
+
         this.jwtAuthenticationFilter = jwtAuthenticationFilter;
     }
 
     @Bean
-    public SecurityFilterChain securityFilterChain(HttpSecurity http) throws Exception {
+    public SecurityFilterChain securityFilterChain(
+            HttpSecurity http) throws Exception {
 
         http
 
+                // REST API - disable CSRF
                 .csrf(csrf -> csrf.disable())
 
+                // JWT authentication is stateless
                 .sessionManagement(session ->
-                        session.sessionCreationPolicy(SessionCreationPolicy.STATELESS))
+                        session.sessionCreationPolicy(
+                                SessionCreationPolicy.STATELESS))
 
                 .authorizeHttpRequests(auth -> auth
 
-                        // Swagger
+                        // ==============================
+                        // Swagger / OpenAPI
+                        // ==============================
                         .requestMatchers(
                                 "/swagger-ui/**",
                                 "/swagger-ui.html",
@@ -39,28 +47,70 @@ public class SecurityConfig {
                                 "/webjars/**"
                         ).permitAll()
 
-                        // GET APIs
-                        .requestMatchers(HttpMethod.GET, "/doctors/**")
-                        .hasAnyAuthority("ADMIN", "USER", "DOCTOR")
+                        // ==============================
+                        // GET - View doctors
+                        // ==============================
+                        .requestMatchers(
+                                HttpMethod.GET,
+                                "/doctors/**"
+                        )
+                        .hasAnyAuthority(
+                                "ADMIN",
+                                "USER",
+                                "DOCTOR",
+                                "SUPER_ADMIN"
+                        )
 
-                        // POST APIs
-                        .requestMatchers(HttpMethod.POST, "/doctors/**")
-                        .hasAuthority("ADMIN")
+                        // ==============================
+                        // POST - Create doctor
+                        // ==============================
+                        .requestMatchers(
+                                HttpMethod.POST,
+                                "/doctors/**"
+                        )
+                        .hasAnyAuthority(
+                                "ADMIN",
+                                "SUPER_ADMIN"
+                        )
 
-                        // PUT APIs
-                        .requestMatchers(HttpMethod.PUT, "/doctors/**")
-                        .hasAuthority("ADMIN")
+                        // ==============================
+                        // PUT - Update doctor
+                        // ==============================
+                        .requestMatchers(
+                                HttpMethod.PUT,
+                                "/doctors/**"
+                        )
+                        .hasAnyAuthority(
+                                "ADMIN",
+                                "SUPER_ADMIN"
+                        )
 
-                        // DELETE APIs
-                        .requestMatchers(HttpMethod.DELETE, "/doctors/**")
-                        .hasAuthority("ADMIN")
+                        // ==============================
+                        // DELETE - Delete doctor
+                        // ==============================
+                        .requestMatchers(
+                                HttpMethod.DELETE,
+                                "/doctors/**"
+                        )
+                        .hasAnyAuthority(
+                                "ADMIN",
+                                "SUPER_ADMIN"
+                        )
 
+                        // ==============================
+                        // Everything else
+                        // ==============================
                         .anyRequest()
-                        .authenticated())
+                        .authenticated()
+                )
 
+                // ==============================
+                // JWT Filter
+                // ==============================
                 .addFilterBefore(
                         jwtAuthenticationFilter,
-                        UsernamePasswordAuthenticationFilter.class);
+                        UsernamePasswordAuthenticationFilter.class
+                );
 
         return http.build();
     }
